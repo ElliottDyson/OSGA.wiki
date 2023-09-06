@@ -4,11 +4,17 @@ Currently, all agents run in series, whether it be their plans, their actions or
 
 For operations such as player-to-NPC interactions we require reactions to be as close to real-time as possible, processing reactions one after another is not a good way of going about that.
 
-For multi-NPC conversations, where we have the new format of iterative replies (the LLM is generating a reply for a generative_agent at a time, rather than writing it as a script/story), there would be the issue of who talks next... With parallelised agents, we would be able to complete this on a generation-time basis (longer prompt contexts and longer answers take longer to process/generate, this would directly mimic a longer "thinking" time that would happen in typical conversations), the quickest LLM to provide a reply is awarded the reply, the new prompt for each LLM persona then reflects this.
+For multi-NPC conversations, where we have the new format of iterative replies (the LLM is generating a reply for a generative_agent at a time, rather than writing it as a script/story), there would be the issue of who talks next... 
+
+With parallelised agents, we would be able to complete this on a generation-time basis (longer prompt contexts and longer answers take longer to process/generate, this would directly mimic a longer "thinking" time that would happen in typical conversations).
+The quickest LLM to provide a reply is awarded the reply, the new prompt for each LLM persona then reflects this.
+
 For the persona that replied, it will simply be labelled as:
 <You replied with: "...">
+
 For other LLM personas it would first state:
 <You were originally thinking to reply with: "...">
+
 Followed by:
 However <Agent Name Here> replied with <"..."> first.
 How do you wish to reply?
