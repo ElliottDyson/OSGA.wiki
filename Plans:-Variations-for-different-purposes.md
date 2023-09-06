@@ -10,13 +10,13 @@ With parallelised agents, we would be able to complete this on a generation-time
 The quickest LLM to provide a reply is awarded the reply, the new prompt for each LLM persona then reflects this.
 
 For the persona that replied, it will simply be labelled as:
-<You replied with: "...">
+|You replied with: "..."|
 
 For other LLM personas it would first state:
-<You were originally thinking to reply with: "...">
+|You were originally thinking to reply with: "..."|
 
 Followed by:
-However <Agent Name Here> replied with <"..."> first.
+However |Agent Name Here| replied with |"..."| first.
 How do you wish to reply?
 
 There would then be a control parameter for how many "thoughts" the LLM should retain within a conversation. If the "thought" limit is reached, things that weren't able to be said in time start to become removed. Weighting for removal should be not fully random, but of a normal type distribution, this represents the human remembering process of remembering the start and most recent components of a conversation the most clearly.
