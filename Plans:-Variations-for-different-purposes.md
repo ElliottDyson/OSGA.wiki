@@ -124,8 +124,8 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 - A dynamic ratio approach can be used based on context (problem-solving, reflective, learning).
 - Rule-based systems can be used for sorting memory importance.
 - A function blending normal distribution with a negative linear gradient might be useful for STM decay.
-// Probability for removal = e^{-\alpha x^2} - \beta x
-// \alpha is spread of normal distributivity, \beta is the decay rate, x represents the position in the sequence (0 being the oldest/earliest piece of information). Start with 0.5 for \alpha and \beta, we can change from there.
+&nbsp;&nbsp;&nbsp;&nbsp;Probability for removal = \( e^{-\alpha x^2} - \beta x \)
+&nbsp;&nbsp;&nbsp;&nbsp;\( \alpha \) is the spread of normal distributivity, \( \beta \) is the decay rate, and \( x \) represents the position in the sequence (0 being the oldest/earliest piece of information). Start with 0.5 for \( \alpha \) and \( \beta \); we can adjust from there.
 - Regular memory reviews can be batched for computational efficiency.
 - Dream simulations can be used for memory consolidation.
 - Fuzzy logic can be incorporated for more nuanced decision-making.
