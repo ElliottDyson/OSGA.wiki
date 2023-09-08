@@ -29,11 +29,16 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 - The context comprises:
   - The number of chunks available for memory retrieval.
   - The length of information within each chunk.
-  
+
 ## Conversational Memory
 
 - Conversations require a mix of recent memory and a chunk (or list of chunks) from long-term memory.
 - The ideal ratio between recent and long-term memory is yet to be determined.
+
+## Memory Retrieval and Prioritisation
+
+- Instead of rigidly selecting the most important memory based on a fixed metric, use fuzzy logic to determine the likelihood of a particular memory being retrieved. 
+- Base this on factors like emotional weight, relevance to the current situation, and the time since the memory was last accessed.
 
 ## Long-Term Memory (LTM)
 
@@ -41,7 +46,7 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 - Each chunk has a fixed maximum size.
 - Information within a chunk is ranked by importance.
 - When adding new information that exceeds the chunk's size, the least important piece is removed.
-- The model can be questioned on the reasoning behind the importance ranking by comparing two pieces of information. (Getting an LLM to output reasoning is known to increase model output quality)
+- The model can be questioned on the reasoning behind the importance ranking by comparing two pieces of information.
 - The model is then asked to agree or disagree with a proposed order of importance.
 
 ## Emotional Importance
@@ -54,6 +59,16 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 - Besides having a fixed size for information within a chunk, there's a fixed number of chunks.
 - Chunks can be statistically weighted based on usage frequency and last access time.
 
+## External Stimuli Processing
+
+- When the LLM encounters new external stimuli (e.g., rain), use fuzzy logic to determine its effect on decisions or memories.
+- For example, in response to rain: 70% chance of prioritising rain-related memories and a 30% chance of focusing on something else.
+
+## Biases
+
+- Humans have inherent biases. Introducing these using fuzzy logic can make the LLM's decisions more human-like.
+- For instance, a bias towards happy memories might mean they are more likely to be selected, but it's not a certainty.
+
 ## Short-Term Memory (STM)
 
 - STM, like conversations, can be represented as a live-updating normal distribution of recent memories.
@@ -61,6 +76,10 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 - Visual and auditory inputs are added directly to STM.
 - Inputs not in view or recurring are heavily weighted for removal after 5 events.
 - Each sensory input is ranked by the model from 1-10 based on its importance.
+
+## Action Decisions
+
+- When deciding on an action in response to a stimulus, use fuzzy logic to determine a range of possible actions.
 
 ## Prompting Method
 
@@ -72,11 +91,41 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 4. The model then responds to another simulated character or navigates through a series of location-based prompts leading to an action decision.
 5. Each STM addition triggers a review process.
 
+## Dream Simulation
+
+### Actual Simulation
+
+- Get an LLM to write a dream or story based on the day's events or recent memories. This represents the LLM's internal processing.
+
+### Memory Consolidation
+
+- The LLM reviews, consolidates, and possibly discards or down-prioritises certain memories during this phase. This is where actual memory adjustments take place.
+
+## Fuzzy Logic in Conversation Relevance
+
+- After each chunk of conversation or information intake, ask the LLM to rate the relevance of its memories to the current context on a scale from 1-10.
+- Use keyword matching to automatically determine relevance by checking the overlap between the conversation and stored memories.
+- Optionally, use embeddings to measure semantic similarity between the current conversation and memories.
+
+## Other Factors for Fuzzy Logic
+
+- Older memories might be less prioritized unless they're highly relevant or emotionally charged.
+- Memories accessed frequently could have a higher priority.
+- External stimuli, like weather, can influence decision-making. E.g., rainy conditions might prioritize rain-related memories.
+- Memories with high emotional scores might be more resistant to decay.
+
+## Deriving and Weighting Components in Fuzzy Logic
+
+- Base components on the goals of your simulation. If mirroring human cognition is the aim, use cognitive science literature as a guide.
+- Start with equal weights and adjust based on observation and feedback.
+
 ## Additional Notes
 
 - A dynamic ratio approach can be used based on context (problem-solving, reflective, learning).
-- Rule-based systems can be used for sorting memory importance if reinforcement learning is resource-intensive.
+- Rule-based systems can be used for sorting memory importance.
 - A function blending normal distribution with a negative linear gradient might be useful for STM decay.
+// Probability for removal = e^{-\alpha x^2} - \beta x
+// \alpha is spread of normal distributivity, \beta is the decay rate, x represents the position in the sequence (0 being the oldest/earliest piece of information). Start with 0.5 for \alpha and \beta, we can change from there.
 - Regular memory reviews can be batched for computational efficiency.
 - Dream simulations can be used for memory consolidation.
 - Fuzzy logic can be incorporated for more nuanced decision-making.
