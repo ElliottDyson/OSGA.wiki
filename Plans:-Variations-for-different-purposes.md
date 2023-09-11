@@ -130,3 +130,7 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 - Dream simulations can be used for memory consolidation.
 - Fuzzy logic can be incorporated for more nuanced decision-making.
 - Relevancy to the current conversation is crucial for prioritising memories.
+
+# Look at integrating techniques from Dynalang:
+
+https://github.com/jlin816/dynalang
