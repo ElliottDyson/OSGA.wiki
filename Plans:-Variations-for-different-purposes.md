@@ -21,115 +21,123 @@ How do you wish to reply?
 
 There would then be a control parameter for how many "thoughts" the LLM should retain within a conversation. If the "thought" limit is reached, things that weren't able to be said in time start to become removed. Weighting for removal should be not fully random, but of a normal type distribution, this represents the human remembering process of remembering the start and most recent components of a conversation the most clearly.
 
-# Mimicking Consciousness Better
+# LLM Memory Management
 
-## Memory and Context Size
+## LTM Refinement Sleep Phase:
 
-- Memory is determined by the maximum context size desired for processing.
-- The context comprises:
-  - The number of chunks available for memory retrieval.
-  - The length of information within each chunk.
+### Sleep Initiation
+- Trigger the sleep phase at designated intervals or when STM reaches a certain threshold.
+- The LLM becomes non-interactive, not processing new prompts or data.
 
-## Conversational Memory
+### STM Analysis and Transfer
+- Examine the STM section, focusing on newly added vectors.
+- Determine which vectors should transition to LTM based on criteria like access frequency, emotional weight, and existing LTM vector associations.
 
-- Conversations require a mix of recent memory and a chunk (or list of chunks) from long-term memory.
-- The ideal ratio between recent and long-term memory is yet to be determined.
+### Memory Consolidation
+- Relocate selected STM vectors to LTM.
+- Intensify associations between these new memories and existing LTM vectors.
 
-## Memory Retrieval and Prioritisation
+### Memory Pruning
+- In LTM, diminish or remove vectors deemed redundant, outdated, or irrelevant.
 
-- Instead of rigidly selecting the most important memory based on a fixed metric, use fuzzy logic to determine the likelihood of a particular memory being retrieved. 
-- Base this on factors like emotional weight, relevance to the current situation, and the time since the memory was last accessed.
+### Anomaly Detection and Resolution
+- Identify conflicting or inconsistent vectors within LTM.
+- Rectify these by evaluating their sources, feedback, or associations, making necessary adjustments.
 
-## Long-Term Memory (LTM)
+### Backup and Logging
+- Create backups of the LTM state before making significant alterations.
+- Log all operations for transparency and future refinements.
 
-- LTM stores large chunks of information.
-- Each chunk has a fixed maximum size.
-- Information within a chunk is ranked by importance.
-- When adding new information that exceeds the chunk's size, the least important piece is removed.
-- The model can be questioned on the reasoning behind the importance ranking by comparing two pieces of information.
-- The model is then asked to agree or disagree with a proposed order of importance.
+### Interruption Protocol
+- If external factors disturb the LLM during sleep, remain non-responsive until the current task concludes.
+- For forceful interruptions:
+  - Store the operational state.
+  - Discard the task being processed to prevent inconsistencies.
 
-## Emotional Importance
+### Completion and Wake-Up
+- Post all LTM refinement tasks, return the LLM to its regular interactive state.
+- Post-sleep, ensure the LLM is refreshed, with all refined memories ready for access.
 
-- Memory retention should be based on emotional significance.
-- Prompts should be designed to gauge emotional importance.
+## Memory Vectorisation
 
-## Information Chunks in LTM
+### Chunk Conversion
+- Convert memory chunks into vectors, accounting for elements like semantic content, importance, and emotional weight.
 
-- Besides having a fixed size for information within a chunk, there's a fixed number of chunks.
-- Chunks can be statistically weighted based on usage frequency and last access time.
+### Metadata Attachment
+- Attach metadata to each vector, such as creation time, last accessed time, and relevant tags.
 
-## External Stimuli Processing
+## Hierarchical Memory Clustering
 
-- When the LLM encounters new external stimuli (e.g., rain), use fuzzy logic to determine its effect on decisions or memories.
-- For example, in response to rain: 70% chance of prioritising rain-related memories and a 30% chance of focusing on something else.
+### Clustering Algorithm
+- Choose an algorithm to group related memories, facilitating retrieval.
 
-## Biases
+## Handling STM and LTM
 
-- Humans have inherent biases. Introducing these using fuzzy logic can make the LLM's decisions more human-like.
-- For instance, a bias towards happy memories might mean they are more likely to be selected, but it's not a certainty.
+### STM Subspace
+- Designate a ChromaDB section for STM, optimized for frequent insertions and deletions.
 
-## Short-Term Memory (STM)
+### LTM Maintenance
+- Implement strategies for LTM memory adjustment, consolidation, and decay.
 
-- STM, like conversations, can be represented as a live-updating normal distribution of recent memories.
-- When STM reaches its context limit, a normal distribution determines which information to discard.
-- Visual and auditory inputs are added directly to STM.
-- Inputs not in view or recurring are heavily weighted for removal after 5 events.
-- Each sensory input is ranked by the model from 1-10 based on its importance.
+## Memory Dynamics
+
+### Temporal Linking
+- Link memories based on their temporal context.
+
+### Emotionally-Driven Dynamics
+- Utilise sentiment analysis techniques to assign and adjust emotional weights to memories.
+
+### Active Pruning
+- Periodically assess the database, removing redundant or very similar memories.
+
+## Feedback Loops
+
+### LLM Response Analysis
+- Analyse feedback post-LLM response to adjust vectors.
+
+### Continuous Learning
+- Apply an adaptive learning rate, contingent on the LLM's response accuracy.
+
+## Interactive Memory Systems
+
+### Conflict Resolution
+- When memory conflicts arise, the LLM should evaluate and resolve discrepancies.
+
+## Advanced Features
+
+### Memory States
+- Enable the LLM to toggle between different memory moods or states.
+
+### Versioning
+- Retain versions of memories to track their evolution.
+
+### Personal Profiles
+- For recurring users, maintain individual memory profiles to enhance interactions.
+
+## Advanced Techniques
+
+### Cross-referencing
+- Allow memories to reference others, fostering an interconnected structure.
+
+### Multi-layer Embeddings
+- Test multi-layer vector representations to encapsulate diverse aspects of memories.
+
+## Sensory Inputs and Short-Term Memory (STM)
+
+### Visual and Auditory Inputs
+- Incorporate sensory inputs directly into STM.
+  
+### STM Context Limit and Decay Function
+- Represent STM using a function blending normal distribution with a negative linear gradient, ensuring a slight bias towards older memories being more prone to forgetting.
+- Determine which information to discard based on this decay function when STM approaches its context limit.
+
+### Sensory Input Ranking
+- Rate each sensory input by the model from 1-10 based on its importance.
 
 ## Action Decisions
 
-- When deciding on an action in response to a stimulus, use fuzzy logic to determine a range of possible actions.
-
-## Prompting Method
-
-### Method 1
-
-1. **System Prompt:** Provides basic character details.
-2. **Main Prompt:** Offers a list of memory topics to "recall" and recent STM managed by the normal distribution system.
-3. The model retrieves a memory based on user selection.
-4. The model then responds to another simulated character or navigates through a series of location-based prompts leading to an action decision.
-5. Each STM addition triggers a review process.
-
-## Dream Simulation
-
-### Actual Simulation
-
-- Get an LLM to write a dream or story based on the day's events or recent memories. This represents the LLM's internal processing.
-
-### Memory Consolidation
-
-- The LLM reviews, consolidates, and possibly discards or down-prioritises certain memories during this phase. This is where actual memory adjustments take place.
-
-## Fuzzy Logic in Conversation Relevance
-
-- After each chunk of conversation or information intake, ask the LLM to rate the relevance of its memories to the current context on a scale from 1-10.
-- Use keyword matching to automatically determine relevance by checking the overlap between the conversation and stored memories.
-- Optionally, use embeddings to measure semantic similarity between the current conversation and memories.
-
-## Other Factors for Fuzzy Logic
-
-- Older memories might be less prioritized unless they're highly relevant or emotionally charged.
-- Memories accessed frequently could have a higher priority.
-- External stimuli, like weather, can influence decision-making. E.g., rainy conditions might prioritize rain-related memories.
-- Memories with high emotional scores might be more resistant to decay.
-
-## Deriving and Weighting Components in Fuzzy Logic
-
-- Base components on the goals of your simulation. If mirroring human cognition is the aim, use cognitive science literature as a guide.
-- Start with equal weights and adjust based on observation and feedback.
-
-## Additional Notes
-
-- A dynamic ratio approach can be used based on context (problem-solving, reflective, learning).
-- Rule-based systems can be used for sorting memory importance.
-- A function blending normal distribution with a negative linear gradient might be useful for STM decay.
-- &nbsp;&nbsp;&nbsp;&nbsp;Probability for removal = \( e^{-\alpha x^2} - \beta x \)
-- &nbsp;&nbsp;&nbsp;&nbsp;\( \alpha \) is the spread of normal distributivity, \( \beta \) is the decay rate, and \( x \) represents the position in the sequence (0 being the oldest/earliest piece of information). Start with 0.5 for \( \alpha \) and \( \beta \); we can adjust from there.
-- Regular memory reviews can be batched for computational efficiency.
-- Dream simulations can be used for memory consolidation.
-- Fuzzy logic can be incorporated for more nuanced decision-making.
-- Relevancy to the current conversation is crucial for prioritising memories.
+### Fuzzy Logic for Action Determination
+- Use fuzzy logic when deciding on an action in response to a stimulus to determine a range of possible actions.
 
 # Look at integrating techniques from Dynalang:
 
