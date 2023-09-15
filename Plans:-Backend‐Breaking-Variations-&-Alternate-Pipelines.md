@@ -139,6 +139,29 @@ There would then be a control parameter for how many "thoughts" the LLM should r
 ### Fuzzy Logic for Action Determination
 - Use fuzzy logic when deciding on an action in response to a stimulus to determine a range of possible actions.
 
+# Making smaller models (less parameters) better
+
+### For something such as the above "LLM Memory Management" approach, the complexity of instructions becomes very high, meaning models with fewer parameters are less likely to provide the correct outputs.
+
+## What does this mean? Instruction-based fine-tuning of course!
+
+### With instruction-based fine-tuning we can take our instruction-based dataset and fine-tune any LLM model with it. It's the same approach used to get reliable 'Question and Answer' outputs from models for 'Chat style' interactions where there is a back and fourth between the 'LLM' and the 'User'.
+
+## How do we get our instruction-based dataset for our fine-tuning then?
+
+### Ah, well, because it has to be done on such a large scale it's impractical to do manually, even with a dedicated community of great scale. This is why the likes of Intel, etc., use OpenAI's API for creating their datasets, but this is expensive, particularly when utilising GPT-4.
+However, there may be a way to use Selenium in Python to automate this process using a chatGPT+ subscription (although re-authentication and login would still need to be completed manually). This would result in up to 50 instruction sets every 3 hours (GPT-4 limit for GPT+ subscribers). If any new methods come out for generating an instruction training set, it would be great to move over to that, however, for now it seems these are the options we are limited to.
+
+### I have already started doing this manually with GPT-4 (without selenium) to produce a wide variety of 'character cards' for example starting points for the model, a way of defining how we want the model to act (it's 'personality', etc.,).
+
+#### The wide variety of character cards is needed so that we don't 'overfit' our model when fine-tuning (this would result in the model performing very well for that particular character card, and terribly for any others).
+
+### The next step would come when we have defined some starting point for the memory management system (or we could do some smaller scale testing with the original memory management and action system, with a smaller dataset (we don't want to waste resources on a potentially more limited memory and action method).
+
+### Once we have this, we can mimic the step-by-step process using chatGPT with whatever our prompting process would be. For the vector database integration, we would have to integrate this with selenium (or the API if we get funding) so that they can be included with the prompts sent to GPT-4 to receive our 'ideal' outputs.
+
+### Ideally we would do this process multiple times per prompt (perhaps just once to begin with), this way we can manually compare which is better through community-driven human feedback to further improve our dataset, where we would only pick the best of each.
+
 # Look at integrating techniques from Dynalang:
 
 https://github.com/jlin816/dynalang
